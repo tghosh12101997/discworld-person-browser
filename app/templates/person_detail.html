@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}{{ person.full_name }} | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Person Detail View</p>
+        <h1>{{ person.full_name }}</h1>
+        <p class="lead">Detailed information fetched from the Discworld person endpoint.</p>
+    </div>
+    <a class="button secondary" href="/persons">Back to list</a>
+</section>
+
+<section class="card detail-card">
+    <dl class="meta-list detail-list">
+        <div>
+            <dt>Identifier</dt>
+            <dd>{{ person.identifier }}</dd>
+        </div>
+        <div>
+            <dt>Forename</dt>
+            <dd>{{ person.forename or "Unknown" }}</dd>
+        </div>
+        <div>
+            <dt>Surname</dt>
+            <dd>{{ person.surname or "Unknown" }}</dd>
+        </div>
+        <div>
+            <dt>Gender</dt>
+            <dd>{{ person.gender or "Unknown" }}</dd>
+        </div>
+        <div>
+            <dt>Date of birth</dt>
+            <dd>{{ person.date_of_birth or "Unknown" }}</dd>
+        </div>
+        <div>
+            <dt>Date of death</dt>
+            <dd>{{ person.date_of_death or "Unknown" }}</dd>
+        </div>
+        <div>
+            <dt>Professions</dt>
+            <dd>
+                {% if profession_names %}
+                    {{ profession_names | join(', ') }}
+                {% else %}
+                    None listed
+                {% endif %}
+            </dd>
+        </div>
+        <div>
+            <dt>Source URL</dt>
+            <dd><a href="{{ person.url }}" target="_blank" rel="noreferrer">{{ person.url }}</a></dd>
+        </div>
+    </dl>
+</section>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Persons | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Person List View</p>
+        <h1>Discworld persons</h1>
+        <p class="lead">{{ total_count }} person{% if total_count != 1 %}s{% endif %} match the current filters.</p>
+    </div>
+</section>
+
+<section class="card filter-card">
+    <form method="get" class="filters">
+        <div>
+            <label for="q">Search by name or gender</label>
+            <input id="q" name="q" type="text" value="{{ query }}" placeholder="Try Vimes, Death, witch...">
+        </div>
+        <div>
+            <label for="profession">Profession</label>
+            <select id="profession" name="profession">
+                <option value="">All professions</option>
+                {% for profession_name in available_professions %}
+                <option value="{{ profession_name }}" {% if profession_name == selected_profession %}selected{% endif %}>{{ profession_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="button-row">
+            <button class="button" type="submit">Apply filters</button>
+            <a class="button secondary" href="/persons">Reset</a>
+        </div>
+    </form>
+</section>
+
+<section class="grid">
+    {% for person in persons %}
+    <article class="card person-card">
+        <div class="card-top">
+            <h2><a href="/persons/{{ person.id }}">{{ person.full_name }}</a></h2>
+            <span class="pill">ID {{ person.id }}</span>
+        </div>
+        <dl class="meta-list">
+            <div>
+                <dt>Gender</dt>
+                <dd>{{ person.gender or "Unknown" }}</dd>
+            </div>
+            <div>
+                <dt>Born</dt>
+                <dd>{{ person.date_of_birth or "Unknown" }}</dd>
+            </div>
+            <div>
+                <dt>Died</dt>
+                <dd>{{ person.date_of_death or "Unknown" }}</dd>
+            </div>
+            <div>
+                <dt>Professions</dt>
+                <dd>
+                    {% if person.professions %}
+                        {{ person.professions | join(', ') }}
+                    {% else %}
+                        None listed
+                    {% endif %}
+                </dd>
+            </div>
+        </dl>
+    </article>
+    {% else %}
+    <article class="card">
+        <h2>No persons found</h2>
+        <p>Try removing a filter or changing the search text.</p>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

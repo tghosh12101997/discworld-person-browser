@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Error | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="card error-card">
+    <p class="eyebrow">Something went wrong</p>
+    <h1>Unable to load data right now</h1>
+    <p>{{ message }}</p>
+    <a class="button secondary" href="/persons">Try again</a>
+</section>
+{% endblock %}

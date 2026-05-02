@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Home | {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Python assignment solution</p>
+        <h1>Browse Discworld characters through simple HTML pages.</h1>
+        <p class="lead">
+            This small FastAPI app fetches people from the Discworld API, lists them,
+            and shows a detail page for each person.
+        </p>
+        <div class="actions">
+            <a class="button" href="/persons">Open person list</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
