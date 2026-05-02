@@ -97,7 +97,7 @@ pytest
 - If the external API is temporarily unavailable, the app renders a simple error page instead of crashing.
 
 ## AI usage disclosure
-AI assistance was used to help draft the initial project structure, code scaffolding, and documentation. The generated output was then reviewed, adjusted, and organized into the final submission.
+AI was used as a supporting tool for initial scaffolding and documentation assistance. The application logic, review, refinement, testing, and final submission were completed and validated by the author.
 
 ## Possible future improvements
 - add caching for profession lookups
